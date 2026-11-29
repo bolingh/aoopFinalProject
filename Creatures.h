@@ -49,6 +49,7 @@ public:
     Genome gen;
     unique_ptr<IBrain> brain;
     
+    double get_size() {return gen.size;}
     void decay_energy() {
         double cost = init_decay[type] * (0.5 + 0.5 * velo.len() / init_speed[type]);
         ener = max(0.0, ener - cost);
