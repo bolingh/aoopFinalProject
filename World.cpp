@@ -35,6 +35,64 @@ public:
         // clean deads, reproduce, spawn plants
         WorldContext ctx = to_ctx();
         for(auto &org : orgs) org->tick(ctx);
+        // 1. sheep eat plant
+        for(auto &org : orgs) {
+            if(org->type == 1 && !org->is_dead()) {
+                double r = org->get_size();
+                for(auto &plant : plants) {
+                    if(plant.is_eaten) continue;
+                    vecc diff = plant.pos - org->pos;
+                    double dist_sq = diff.x * diff.x + diff.y * diff.y;
+                    double hit_dist = r + plant.size;
+                    if(dist_sq <= hit_dist * hit_dist) {
+                        plant.is_eaten = true;
+                        org->ener += plant.ener * 0.8; 
+                        break;
+                    }
+                }
+            }
+        }
+        // 2. wolf eat sheep/bear eat sheep and wolf
+        for(auto &predator : orgs) {
+            if(predator->is_dead()) continue;
+            if(predator->type == 2 || predator->type == 3) {
+                double pred_r = predator->get_size();
+                for(auto &prey : orgs) {
+                    if(prey->is_dead() || predator == prey) continue;
+                    bool is_prey = (predator->type == 2 && prey->type == 1) ||
+                                (predator->type == 3 && (prey->type == 1 || prey->type == 2));
+                    if(is_prey) {
+                        vecc diff = prey->pos - predator->pos;
+                        double dist_sq = diff.x * diff.x + diff.y * diff.y;
+                        double hit_dist = pred_r + prey->get_size();
+                        if (dist_sq <= hit_dist * hit_dist) {
+                            double gain = max(10.0, prey->ener * 0.8);
+                            predator->ener += gain;
+                            prey->ener = 0; 
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+        // reproduce
+        vector<unique_ptr<Organism>> babies;
+        for(auto &org : orgs) {
+            if(!org->is_dead()) {
+                auto baby = org->reproduce();
+                if(baby) babies.push_back(move(baby));
+            }
+        }
+        for(auto &b : babies) orgs.push_back(move(b));
+        erase_if(orgs, [](const unique_ptr<Organism> &org) {
+            return org->is_dead();
+        });
+        for(auto &plant : plants) {
+            if(plant.is_eaten) {
+                plant.pos = rand_pos();
+                plant.is_eaten = false;
+            }
+        }
     }
     int get_width() {return width;}
     int get_height() {return height;}
