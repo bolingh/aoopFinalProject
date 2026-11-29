@@ -101,6 +101,7 @@ public:
         Action action = brain->decide(p);
         act(action);
     }
+    bool is_dead() {return ener <= 0;}
 };
 
 class Sheep : public Organism {
