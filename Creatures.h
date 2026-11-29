@@ -8,7 +8,7 @@ public:
 };
 
 struct Genome {
-    double max_speed, fov, size, mutation_rate;
+    double max_speed, fov, size, mutation_rate, agility;
     Genome mutate() const {
         Genome ch = *this;
         if(get_rand(0.0, 1.0) < mutation_rate) {
@@ -18,6 +18,8 @@ struct Genome {
             ch.fov = max(0.1, ch.fov);
             ch.size += get_rand(-0.5, 0.5);
             ch.size = max(ch.size, 0.1);
+            ch.agility += get_rand(-0.1, 0.1);
+            ch.agility = max(ch.agility, 0.5);
         }
         return ch;
     }
@@ -56,7 +58,7 @@ public:
         vecc des_dir = action.forward.normalized();
         if(des_dir.x != 0 || des_dir.y != 0) {
             vecc des_velo = des_dir * gen.max_speed;
-            velo = velo * 0.8 + des_velo * 0.2; // to move smoother
+            velo = velo * (1.0 - gen.agility) + des_velo * gen.agility; // to move smoother
             if(velo.len() > gen.max_speed) velo = velo.normalized() * gen.max_speed;
         }
         pos = pos + velo;
