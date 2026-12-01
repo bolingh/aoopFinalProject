@@ -9,13 +9,17 @@ screen = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("Ecosystem")
 clock = pygame.time.Clock()
 
-# 顏色定義：0: 植物(綠), 1: 草食(藍), 2: 肉食(紅)
+# color definition：plant=0(green), sheep=1(blue), wolf=2(red), bear=3(purple)
 COLORS = {
     0: (46, 204, 113),
     1: (52, 152, 219),
     2: (231, 76, 60),
     3: (155, 89, 182)
 }
+
+# font definition
+pygame.font.init()
+font = pygame.font.SysFont("Arial", 18, bold=True)
 
 running = True
 while running:
@@ -33,6 +37,24 @@ while running:
     screen.fill((30, 30, 30))
     for e in entities:
         pygame.draw.circle(screen, COLORS[e.type], (int(e.x), int(e.y)), int(e.radius))
+    
+    counts = sim.get_counts()
+
+    info_texts = [
+        (f"Plants : {counts[0]}", (46, 204, 113)),
+        (f"Sheep  : {counts[1]}", (52, 152, 219)),
+        (f"Wolf   : {counts[2]}", (231, 76, 60)),
+        (f"Bear   : {counts[3]}", (155, 89, 182)),
+    ]
+
+    overlay = pygame.Surface((150, 110))
+    overlay.set_alpha(180)
+    overlay.fill((0, 0, 0))
+    screen.blit(overlay, (10, 10))
+
+    for idx, (text, color) in enumerate(info_texts):
+        txt_surf = font.render(text, True, color)
+        screen.blit(txt_surf, (20, 15 + idx * 24))
 
     pygame.display.flip()
     clock.tick(60)
