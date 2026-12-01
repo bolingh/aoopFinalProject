@@ -104,7 +104,7 @@ public:
             entities.push_back({plant.pos.x, plant.pos.y, plant.size, plant_type});
         return entities;
     }
-    vector<int> get_count() {
+    vector<int> get_counts() {
         vector<int> cnt(4);
         for(auto &plant : plants) {
             if(!plant.is_eaten) ++cnt[plant_type];
