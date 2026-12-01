@@ -38,7 +38,7 @@ while running:
     for e in entities:
         pygame.draw.circle(screen, COLORS[e.type], (int(e.x), int(e.y)), int(e.radius))
     
-    counts = sim.get_count()
+    counts = sim.get_counts()
 
     info_texts = [
         (f"Plants : {counts[0]}", (46, 204, 113)),
