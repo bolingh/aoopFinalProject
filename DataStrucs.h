@@ -34,6 +34,7 @@ struct Perception {
 
 struct Action {
     Vector2 forward;
+    double speed;
 };
 
 struct RenderEntity {
