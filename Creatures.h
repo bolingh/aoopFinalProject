@@ -124,6 +124,7 @@ public:
                 min_food_dist = dist;
                 p.has_food = true;
                 p.food_dir = diff.normalized();
+                p.food_dis = min_food_dist;
             }
         }
         for(auto &other : ctx.orgs) {
@@ -134,6 +135,7 @@ public:
                     min_predator_dist = dist;
                     p.has_predator = true;
                     p.predator_dir = diff.normalized();
+                    p.predator_dis = min_predator_dist;
                 }
             }
         }
@@ -158,6 +160,7 @@ public:
                     min_food_dist = dist;
                     p.has_food = true;
                     p.food_dir = diff.normalized();
+                    p.food_dis = min_food_dist;
                 }
             }
             else if(other->type > this->type) { // other->type = 3
@@ -167,6 +170,7 @@ public:
                     min_predator_dist = dist;
                     p.has_predator = true;
                     p.predator_dir = diff.normalized();
+                    p.predator_dis = min_predator_dist;
                 }
             }
         }
@@ -191,6 +195,7 @@ public:
                     min_food_dist = dist;
                     p.has_food = true;
                     p.food_dir = diff.normalized();
+                    p.food_dis = min_food_dist;
                 }
             }
         }

@@ -30,6 +30,7 @@ Vector2 operator*(Vector2 v, double multi) {
 struct Perception {
     bool has_food, has_predator;
     Vector2 food_dir, predator_dir;
+    double food_dis, predator_dis;
 };
 
 struct Action {
