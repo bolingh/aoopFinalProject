@@ -1,5 +1,8 @@
 #include "headers.h"
 
+//using Brain = RuleBasedBrain;
+using Brain = AgileBrain;
+
 class World {
 private:
     int width, height;
@@ -24,7 +27,7 @@ public:
             for(int i = 0; i < init_num[t]; ++i) {
                 vecc p(rand_pos());
                 Genome g = {init_speed[t], init_fov[t], init_sz[t], 0.1, init_agility[t]};
-                auto b = make_unique<RuleBasedBrain>();
+                auto b = make_unique<Brain>();
                 orgs.push_back(create_organism(t, p, rand_dir() * init_speed[t], init_ener[t], g, move(b)));
             }
         }
