@@ -88,7 +88,7 @@ public:
         act.speed = 0.4;
         return act;
     }
-}
+};
 
 class RandomBrain : public IBrain {
 public:
