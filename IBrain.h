@@ -50,7 +50,7 @@ class AgileBrain : public IBrain {
 private:
     vecc wander_dir;
     int wander_time;
-    int juke_direction = 1;
+    int juke_direction = -1 + get_rand_int(0, 1) * 2; // -1 or 1
 public:
     Action decide(const Perception& p) override {
         Action act;
