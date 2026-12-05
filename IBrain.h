@@ -55,8 +55,14 @@ public:
     Action decide(const Perception& p) override {
         Action act;
         if(p.has_predator) { // has predator
-            act.forward = p.predator_dir * (-1.0);
             act.speed = 1.0;
+            if(p.predator_dis > 60.0) { // predator is far away
+                act.forward = p.predator_dir * (-1.0);
+            }
+            else {
+                vecc perp_dir{-p.predator_dir.y, p.predator_dir.x};
+                act.forward = p.predator_dir * (-0.3) + perp_dir * (1.0 * juke_direction);
+            }
             return act;
         }
         else if(p.has_food) { // has food
