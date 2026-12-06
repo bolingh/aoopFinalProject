@@ -117,6 +117,24 @@ public:
         }
         return cnt;
     }
+    map<string, double> get_sheep_stats() {
+        map<string, double> stats;
+        int max_gen = 1;
+        double sum_speed = 0.0;
+        int cnt = 0;
+        for(auto &org : orgs) {
+            if(org->is_dead()) continue;
+            max_gen = max(max_gen, org->generation);
+            if(org->type == 1) {
+                sum_speed += org->gen.max_speed;
+                ++cnt;
+            }
+        }
+        stats["max_gen"] = (double)max_gen;
+        stats["avg_sheep_speed"] = (cnt > 0) ? (sum_speed / cnt) : 0.0;
+        stats["sheep_count"] = (double)cnt;
+        return stats;
+    }
 };
 
 /*

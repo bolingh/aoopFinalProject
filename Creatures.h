@@ -96,7 +96,7 @@ public:
             ch_ener,
             ch_gen,
             move(ch_brain)
-        )
+        );
         child->generation = this->generation + 1;
         return child;
     }
