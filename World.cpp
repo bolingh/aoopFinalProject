@@ -160,5 +160,6 @@ PYBIND11_MODULE(World, m) {
         .def("get_width", &World::get_width)
         .def("get_height", &World::get_height)
         .def("get_render_entities", &World::get_render_entities)
-        .def("get_counts", &World::get_counts);
+        .def("get_counts", &World::get_counts)
+        .def("get_sheep_stats", &World::get_sheep_stats);
 }
