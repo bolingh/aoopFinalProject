@@ -26,7 +26,7 @@ public:
         for(int t = 1; t <= 3; ++t) {
             for(int i = 0; i < init_num[t]; ++i) {
                 vecc p(rand_pos());
-                Genome g = {init_speed[t], init_fov[t], init_sz[t], 0.1, init_agility[t]};
+                Genome g = {init_speed[t], init_fov[t], init_sz[t], init_agility[t]};
                 auto b = make_unique<Brain>();
                 orgs.push_back(create_organism(t, p, rand_dir() * init_speed[t], init_ener[t], g, move(b)));
             }

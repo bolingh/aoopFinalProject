@@ -8,7 +8,7 @@ public:
 };
 
 struct Genome {
-    double max_speed, fov, size, mutation_rate, agility;
+    double max_speed, fov, size, agility;
     Genome mutate() const {
         Genome ch = *this;
         if(get_rand(0.0, 1.0) < mutation_rate) {
