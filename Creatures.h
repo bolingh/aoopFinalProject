@@ -48,6 +48,7 @@ public:
     int type; // 1: sheep, 2: wolf, 3: bear
     Genome gen;
     unique_ptr<IBrain> brain;
+    int generation = 1;
     
     double get_size() {return gen.size;}
     void decay_energy() {
@@ -88,7 +89,7 @@ public:
         vecc ch_pos = pos + vecc{get_rand(-5.0, 5.0), get_rand(-5.0, 5.0)};
         Genome ch_gen = gen.mutate();
         auto ch_brain = make_unique<RuleBasedBrain>();
-        return create_organism(
+        auto child = create_organism(
             type,
             ch_pos,
             velo,
@@ -96,6 +97,8 @@ public:
             ch_gen,
             move(ch_brain)
         );
+        child->generation = this->generation + 1;
+        return child;
     }
     void tick(const WorldContext& ctx) {
         // decay_energy() -> sense() -> decide() -> act() -> reproduce()

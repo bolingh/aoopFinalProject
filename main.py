@@ -39,15 +39,18 @@ while running:
         pygame.draw.circle(screen, COLORS[e.type], (int(e.x), int(e.y)), int(e.radius))
     
     counts = sim.get_counts()
+    sheep_stats = sim.get_sheep_stats()
 
     info_texts = [
         (f"Plants : {counts[0]}", (46, 204, 113)),
         (f"Sheep  : {counts[1]}", (52, 152, 219)),
         (f"Wolf   : {counts[2]}", (231, 76, 60)),
         (f"Bear   : {counts[3]}", (155, 89, 182)),
+        (f"Max Gen: {int(sheep_stats['max_gen'])}", (255, 255, 255)),
+        (f"Avg Speed: {sheep_stats['avg_sheep_speed']:.2f}", (241, 196, 15)),
     ]
 
-    overlay = pygame.Surface((150, 110))
+    overlay = pygame.Surface((150, 150))
     overlay.set_alpha(180)
     overlay.fill((0, 0, 0))
     screen.blit(overlay, (10, 10))
