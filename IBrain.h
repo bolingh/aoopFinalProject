@@ -90,6 +90,13 @@ public:
     }
 };
 
+class AgileBrain : public IBrain {
+public:
+    Action decide(const Perception& p) override {
+        
+    }
+}
+
 class RandomBrain : public IBrain {
 public:
     Action decide(const Perception& p) override {
