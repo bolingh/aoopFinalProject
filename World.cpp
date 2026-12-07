@@ -16,12 +16,13 @@ private:
     WorldContext to_ctx() {return {orgs, plants, width, height};}
 public:
     World() : width(init_world_width), height(init_world_height) {
-        plants.resize(init_num[plant_type]);
-        for(auto &plant : plants) {
+        plants.resize(plant_max_num);
+        for(int i = 0; i < plant_max_num; ++i) {
+            auto &plant = plants[i];
             plant.pos = rand_pos();
             plant.size = init_sz[plant_type];
             plant.ener = init_ener[plant_type];
-            plant.is_eaten = false;
+            plant.is_eaten = (i >= init_num[plant_type]);
         }
         for(int t = 1; t <= 3; ++t) {
             for(int i = 0; i < init_num[t]; ++i) {
@@ -90,8 +91,11 @@ public:
         erase_if(orgs, [](const unique_ptr<Organism> &org) {
             return org->is_dead();
         });
+        // plant respawn
+        int plant_spawn = 1;
         for(auto &plant : plants) {
-            if(plant.is_eaten) {
+            if(plant.is_eaten && plant_spawn > 0) {
+                --plant_spawn;
                 plant.pos = rand_pos();
                 plant.is_eaten = false;
             }
