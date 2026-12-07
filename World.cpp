@@ -69,7 +69,7 @@ public:
                         double dist_sq = diff.x * diff.x + diff.y * diff.y;
                         double hit_dist = pred_r + prey->get_size();
                         if (dist_sq <= hit_dist * hit_dist) {
-                            double gain = max(10.0, prey->ener * 0.8);
+                            double gain = max(15.0, prey->ener * 0.8);
                             predator->ener += gain;
                             prey->ener = 0; 
                             break;

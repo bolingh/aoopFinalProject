@@ -57,7 +57,10 @@ public:
     }
     virtual Perception sense(const WorldContext &ctx) = 0;
     void act(Action act) {
-        vecc des_dir = act.forward.normalized() * act.speed;
+        double cur_speed = act.speed;
+        double ener_ratio = clamp(ener / init_ener[type], 0.0, 1.0);
+        cur_speed *= (0.3 + 0.7 + ener_ratio);
+        vecc des_dir = act.forward.normalized() * cur_speed;
         if(des_dir.x != 0 || des_dir.y != 0) {
             vecc des_velo = des_dir * gen.max_speed;
             velo = velo * (1.0 - gen.agility) + des_velo * gen.agility; // to move smoother
