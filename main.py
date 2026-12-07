@@ -1,5 +1,4 @@
 import pygame
-#import initialExample as ecosim
 import World as ecosim
 
 pygame.init()
