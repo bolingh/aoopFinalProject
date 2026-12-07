@@ -52,7 +52,7 @@ public:
     
     double get_size() {return gen.size;}
     void decay_energy() {
-        double cost = init_decay[type] * (0.5 + 0.5 * velo.len() / init_speed[type]);
+        double cost = init_decay[type] * (0.4 + 0.6 * velo.len() / init_speed[type]);
         ener = max(0.0, ener - cost);
     }
     virtual Perception sense(const WorldContext &ctx) = 0;
