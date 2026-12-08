@@ -98,3 +98,6 @@ public:
         return Action{random_dir.normalized(), 1.0};
     }
 };
+
+//using Brain = RuleBasedBrain;
+using Brain = AgileBrain;

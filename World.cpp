@@ -1,8 +1,5 @@
 #include "headers.h"
 
-//using Brain = RuleBasedBrain;
-using Brain = AgileBrain;
-
 class World {
 private:
     int width, height;

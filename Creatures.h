@@ -91,7 +91,7 @@ public:
         ener -= ch_ener;
         vecc ch_pos = pos + vecc{get_rand(-5.0, 5.0), get_rand(-5.0, 5.0)};
         Genome ch_gen = gen.mutate();
-        auto ch_brain = make_unique<RuleBasedBrain>();
+        auto ch_brain = make_unique<Brain>();
         auto child = create_organism(
             type,
             ch_pos,
