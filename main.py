@@ -21,13 +21,17 @@ pygame.font.init()
 font = pygame.font.SysFont("Arial", 18, bold=True)
 
 running = True
+paused = False
 while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
+        elif event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
+            paused = not paused
 
     # 1. 叫 C++ 計算下一幀
-    sim.step()
+    if not paused:
+        sim.step()
 
     # 2. 向 C++ 要這一幀的繪圖資料
     entities = sim.get_render_entities()
@@ -57,6 +61,10 @@ while running:
     for idx, (text, color) in enumerate(info_texts):
         txt_surf = font.render(text, True, color)
         screen.blit(txt_surf, (20, 15 + idx * 24))
+
+    if paused:
+        pause_text = font.render("PAUSED - Press SPACE to resume", True, (255, 255, 255))
+        screen.blit(pause_text, (WIDTH // 2 - pause_text.get_width() // 2, HEIGHT // 2))
 
     pygame.display.flip()
     clock.tick(60)
