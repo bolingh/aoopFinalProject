@@ -56,11 +56,11 @@ while running:
         (f"Sheep  : {counts[1]}", (52, 152, 219)),
         (f"Wolf   : {counts[2]}", (231, 76, 60)),
         (f"Bear   : {counts[3]}", (155, 89, 182)),
-        (f"Max Gen: {int(sheep_stats['max_gen'])}", (255, 255, 255)),
-        (f"Avg Speed: {sheep_stats['avg_sheep_speed']:.2f}", (241, 196, 15)),
+        (f"Max sheep Gen: {int(sheep_stats['max_gen'])}", (255, 255, 255)),
+        (f"Avg sheep Speed: {sheep_stats['avg_sheep_speed']:.2f}", (241, 196, 15)),
     ]
 
-    overlay = pygame.Surface((150, 150))
+    overlay = pygame.Surface((200, 150))
     overlay.set_alpha(180)
     overlay.fill((0, 0, 0))
     screen.blit(overlay, (10, 10))
