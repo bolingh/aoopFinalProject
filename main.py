@@ -77,6 +77,6 @@ while running:
         screen.blit(extinct_text, (WIDTH // 2 - extinct_text.get_width() // 2, HEIGHT // 2))
 
     pygame.display.flip()
-    clock.tick(60)
+    clock.tick(53)
 
 pygame.quit()

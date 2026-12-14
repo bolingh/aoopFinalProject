@@ -12,7 +12,7 @@ struct Genome {
     Genome mutate() const {
         Genome ch = *this;
         if(get_rand(0.0, 1.0) < mutation_rate) {
-            ch.max_speed += get_rand(-0.1, 0.1);
+            ch.max_speed += get_rand(-0.17, 0.17);
             ch.max_speed = max(0.1, ch.max_speed);
             ch.fov += get_rand(-5.0, 5.0);
             ch.fov = max(0.1, ch.fov);

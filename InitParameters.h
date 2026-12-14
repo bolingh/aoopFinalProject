@@ -8,5 +8,5 @@ const vector<double> init_fov = {0.0, 120.0, 180.0, 150.0};
 const vector<double> init_decay = {0.0, 0.08, 0.12, 0.2};
 const vector<double> init_repro = {0.0, 160.0, 230.0, 450.0};
 const vector<double> init_agility = {0.0, 0.40, 0.16, 0.08};
-const double mutation_rate = 0.2;
+const double mutation_rate = 0.3;
 const int plant_max_num = 200;
